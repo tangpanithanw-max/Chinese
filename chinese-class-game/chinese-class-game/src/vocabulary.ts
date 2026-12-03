@@ -6,13 +6,13 @@ export const vocabulary: Word[] = [
     "hanzi": "八",
     "pinyin": "bā",
     "thai": "แปด",
-    "emoji": "🀄"
+    "emoji": "8️⃣"
   },
   {
     "no": 2,
     "hanzi": "吧",
     "pinyin": "ba",
-    "thai": "เถอะ, สิ (ค ำลงท้าย)",
+    "thai": "เถอะ, สิ (คำลงท้าย)",
     "emoji": "🀄"
   },
   {
@@ -27,14 +27,14 @@ export const vocabulary: Word[] = [
     "hanzi": "白天",
     "pinyin": "báitiān",
     "thai": "เวลากลางวัน",
-    "emoji": "🕒"
+    "emoji": "☀️"
   },
   {
     "no": 5,
     "hanzi": "百",
     "pinyin": "bǎi",
     "thai": "หนึ่งร้อย",
-    "emoji": "🀄"
+    "emoji": "💯"
   },
   {
     "no": 6,
@@ -48,14 +48,14 @@ export const vocabulary: Word[] = [
     "hanzi": "包子",
     "pinyin": "bāozi",
     "thai": "ซาลาเปา",
-    "emoji": "🍜"
+    "emoji": "🥟"
   },
   {
     "no": 8,
     "hanzi": "杯子",
     "pinyin": "bēizi",
     "thai": "แก้ว",
-    "emoji": "🀄"
+    "emoji": "🥛"
   },
   {
     "no": 9,
@@ -76,14 +76,14 @@ export const vocabulary: Word[] = [
     "hanzi": "病",
     "pinyin": "bìng",
     "thai": "ป่วย, โรค",
-    "emoji": "🀄"
+    "emoji": "🤒"
   },
   {
     "no": 12,
     "hanzi": "不",
     "pinyin": "bù",
     "thai": "ไม่",
-    "emoji": "🀄"
+    "emoji": "🚫"
   },
   {
     "no": 13,
@@ -97,14 +97,14 @@ export const vocabulary: Word[] = [
     "hanzi": "不要",
     "pinyin": "búyào",
     "thai": "อย่า, ไม่ต้องการ",
-    "emoji": "🀄"
+    "emoji": "🙅"
   },
   {
     "no": 15,
     "hanzi": "朋友",
     "pinyin": "péngyou",
     "thai": "เพื่อน",
-    "emoji": "🀄"
+    "emoji": "🧑‍🤝‍🧑"
   },
   {
     "no": 16,
@@ -118,14 +118,14 @@ export const vocabulary: Word[] = [
     "hanzi": "漂亮",
     "pinyin": "piàoliang",
     "thai": "สวย",
-    "emoji": "🀄"
+    "emoji": "✨"
   },
   {
     "no": 18,
     "hanzi": "苹果",
     "pinyin": "píngguǒ",
     "thai": "แอปเปิล",
-    "emoji": "🍜"
+    "emoji": "🍎"
   },
   {
     "no": 19,
@@ -138,7 +138,7 @@ export const vocabulary: Word[] = [
     "no": 20,
     "hanzi": "吗",
     "pinyin": "ma",
-    "thai": "ไหม (ค ำถาม)",
+    "thai": "ไหม (คำถาม)",
     "emoji": "🀄"
   },
   {
@@ -146,21 +146,21 @@ export const vocabulary: Word[] = [
     "hanzi": "买",
     "pinyin": "mǎi",
     "thai": "ซื้อ",
-    "emoji": "🀄"
+    "emoji": "🛒"
   },
   {
     "no": 22,
     "hanzi": "卖",
     "pinyin": "mài",
     "thai": "ขาย",
-    "emoji": "🀄"
+    "emoji": "🏷️"
   },
   {
     "no": 23,
     "hanzi": "忙",
     "pinyin": "máng",
     "thai": "ยุ่ง",
-    "emoji": "🀄"
+    "emoji": "🏃"
   },
   {
     "no": 24,
@@ -188,7 +188,7 @@ export const vocabulary: Word[] = [
     "hanzi": "没有",
     "pinyin": "méiyǒu",
     "thai": "ไม่มี",
-    "emoji": "🀄"
+    "emoji": "❌"
   },
   {
     "no": 28,
@@ -201,7 +201,7 @@ export const vocabulary: Word[] = [
     "no": 29,
     "hanzi": "们",
     "pinyin": "men",
-    "thai": "ค ำแสดงพหูพจน์",
+    "thai": "คำแสดงพหูพจน์",
     "emoji": "🀄"
   },
   {
@@ -209,14 +209,14 @@ export const vocabulary: Word[] = [
     "hanzi": "米饭",
     "pinyin": "mǐfàn",
     "thai": "ข้าวสวย",
-    "emoji": "🍜"
+    "emoji": "🍚"
   },
   {
     "no": 31,
     "hanzi": "面包",
     "pinyin": "miànbāo",
     "thai": "ขนมปัง",
-    "emoji": "🍜"
+    "emoji": "🍞"
   },
   {
     "no": 32,
@@ -237,35 +237,35 @@ export const vocabulary: Word[] = [
     "hanzi": "明天",
     "pinyin": "míngtiān",
     "thai": "พรุ่งนี้",
-    "emoji": "🀄"
+    "emoji": "📅"
   },
   {
     "no": 35,
     "hanzi": "名字",
     "pinyin": "míngzi",
     "thai": "ชื่อ",
-    "emoji": "🀄"
+    "emoji": "📛"
   },
   {
     "no": 36,
     "hanzi": "饭",
     "pinyin": "fàn",
     "thai": "อาหาร, ข้าว",
-    "emoji": "🍜"
+    "emoji": "🍚"
   },
   {
     "no": 37,
     "hanzi": "饭店",
     "pinyin": "fàndiàn",
     "thai": "ร้านอาหาร, โรงแรม",
-    "emoji": "🍜"
+    "emoji": "🍽️"
   },
   {
     "no": 38,
     "hanzi": "房间",
     "pinyin": "fángjiān",
     "thai": "ห้อง",
-    "emoji": "🀄"
+    "emoji": "🛏️"
   },
   {
     "no": 39,
@@ -293,7 +293,7 @@ export const vocabulary: Word[] = [
     "hanzi": "分钟",
     "pinyin": "fēnzhōng",
     "thai": "นาที",
-    "emoji": "🀄"
+    "emoji": "⏱️"
   },
   {
     "no": 43,
@@ -307,7 +307,7 @@ export const vocabulary: Word[] = [
     "hanzi": "大",
     "pinyin": "dà",
     "thai": "ใหญ่",
-    "emoji": "🀄"
+    "emoji": "🐘"
   },
   {
     "no": 45,
@@ -321,14 +321,14 @@ export const vocabulary: Word[] = [
     "hanzi": "大学",
     "pinyin": "dàxué",
     "thai": "มหาวิทยาลัย",
-    "emoji": "🀄"
+    "emoji": "🎓"
   },
   {
     "no": 47,
     "hanzi": "大学生",
     "pinyin": "dàxuéshēng",
     "thai": "นักศึกษามหาวิทยาลัย",
-    "emoji": "🀄"
+    "emoji": "🎓"
   },
   {
     "no": 48,
@@ -341,7 +341,7 @@ export const vocabulary: Word[] = [
     "no": 49,
     "hanzi": "的",
     "pinyin": "de",
-    "thai": "ของ (ค ำช่วย)",
+    "thai": "ของ (คำช่วย)",
     "emoji": "🀄"
   },
   {
@@ -370,7 +370,7 @@ export const vocabulary: Word[] = [
     "hanzi": "店",
     "pinyin": "diàn",
     "thai": "ร้าน",
-    "emoji": "🀄"
+    "emoji": "🏪"
   },
   {
     "no": 54,
@@ -384,35 +384,35 @@ export const vocabulary: Word[] = [
     "hanzi": "电脑",
     "pinyin": "diànnǎo",
     "thai": "คอมพิวเตอร์",
-    "emoji": "🀄"
+    "emoji": "💻"
   },
   {
     "no": 56,
     "hanzi": "电视",
     "pinyin": "diànshì",
     "thai": "โทรทัศน์",
-    "emoji": "🀄"
+    "emoji": "📺"
   },
   {
     "no": 57,
     "hanzi": "电影",
     "pinyin": "diànyǐng",
     "thai": "ภาพยนตร์",
-    "emoji": "🀄"
+    "emoji": "🎬"
   },
   {
     "no": 58,
     "hanzi": "电影院",
     "pinyin": "diànyǐngyuàn",
     "thai": "โรงภาพยนตร์",
-    "emoji": "🀄"
+    "emoji": "🎦"
   },
   {
     "no": 59,
     "hanzi": "东西",
     "pinyin": "dōngxi",
     "thai": "สิ่งของ",
-    "emoji": "🀄"
+    "emoji": "📦"
   },
   {
     "no": 60,
@@ -426,21 +426,21 @@ export const vocabulary: Word[] = [
     "hanzi": "读",
     "pinyin": "dú",
     "thai": "อ่าน",
-    "emoji": "🀄"
+    "emoji": "📖"
   },
   {
     "no": 62,
     "hanzi": "读书",
     "pinyin": "dúshū",
     "thai": "อ่านหนังสือ, เรียนหนังสือ",
-    "emoji": "🏫"
+    "emoji": "📖"
   },
   {
     "no": 63,
     "hanzi": "对",
     "pinyin": "duì",
     "thai": "ถูกต้อง, ต่อ, กับ",
-    "emoji": "🀄"
+    "emoji": "✅"
   },
   {
     "no": 64,
@@ -454,13 +454,13 @@ export const vocabulary: Word[] = [
     "hanzi": "多",
     "pinyin": "duō",
     "thai": "มาก",
-    "emoji": "🀄"
+    "emoji": "➕"
   },
   {
     "no": 66,
     "hanzi": "多少",
     "pinyin": "duōshao",
-    "thai": "เท่าไร, จ ำนวนเท่าไร",
+    "thai": "เท่าไร, จำนวนเท่าไร",
     "emoji": "🀄"
   },
   {
@@ -468,7 +468,7 @@ export const vocabulary: Word[] = [
     "hanzi": "他",
     "pinyin": "tā",
     "thai": "เขา (ผู้ชาย)",
-    "emoji": "🥤"
+    "emoji": "👨"
   },
   {
     "no": 68,
@@ -482,14 +482,14 @@ export const vocabulary: Word[] = [
     "hanzi": "她",
     "pinyin": "tā",
     "thai": "เธอ (ผู้หญิง)",
-    "emoji": "👥"
+    "emoji": "👩"
   },
   {
     "no": 70,
     "hanzi": "他们",
     "pinyin": "tāmen",
     "thai": "พวกเขา (ผู้ชายหรือรวมชายหญิง)",
-    "emoji": "🥤"
+    "emoji": "👥"
   },
   {
     "no": 71,
@@ -503,7 +503,7 @@ export const vocabulary: Word[] = [
     "hanzi": "她们",
     "pinyin": "tāmen",
     "thai": "พวกเธอ",
-    "emoji": "👥"
+    "emoji": "👭"
   },
   {
     "no": 73,
@@ -524,63 +524,63 @@ export const vocabulary: Word[] = [
     "hanzi": "天气",
     "pinyin": "tiānqì",
     "thai": "สภาพอากาศ",
-    "emoji": "🀄"
+    "emoji": "🌤️"
   },
   {
     "no": 76,
     "hanzi": "听",
     "pinyin": "tīng",
     "thai": "ฟัง",
-    "emoji": "🀄"
+    "emoji": "👂"
   },
   {
     "no": 77,
     "hanzi": "听见",
     "pinyin": "tīngjiàn",
     "thai": "ได้ยิน",
-    "emoji": "🀄"
+    "emoji": "👂"
   },
   {
     "no": 78,
     "hanzi": "同学",
     "pinyin": "tóngxué",
     "thai": "เพื่อนร่วมชั้น",
-    "emoji": "🀄"
+    "emoji": "🧑‍🎓"
   },
   {
     "no": 79,
     "hanzi": "哪",
     "pinyin": "nǎ",
     "thai": "ไหน",
-    "emoji": "🀄"
+    "emoji": "❓"
   },
   {
     "no": 80,
     "hanzi": "哪个",
     "pinyin": "nǎge",
     "thai": "อันไหน",
-    "emoji": "🀄"
+    "emoji": "❓"
   },
   {
     "no": 81,
     "hanzi": "哪里",
     "pinyin": "nǎlǐ",
     "thai": "ที่ไหน",
-    "emoji": "🀄"
+    "emoji": "📍"
   },
   {
     "no": 82,
     "hanzi": "哪儿",
     "pinyin": "nǎr",
     "thai": "ที่ไหน",
-    "emoji": "🀄"
+    "emoji": "📍"
   },
   {
     "no": 83,
     "hanzi": "哪些",
     "pinyin": "nǎxiē",
     "thai": "อันไหนบ้าง",
-    "emoji": "🀄"
+    "emoji": "❓"
   },
   {
     "no": 84,
@@ -608,14 +608,14 @@ export const vocabulary: Word[] = [
     "hanzi": "那里",
     "pinyin": "nàlǐ",
     "thai": "ที่นั่น",
-    "emoji": "🀄"
+    "emoji": "📍"
   },
   {
     "no": 88,
     "hanzi": "那儿",
     "pinyin": "nàr",
     "thai": "ที่นั่น",
-    "emoji": "🀄"
+    "emoji": "📍"
   },
   {
     "no": 89,
@@ -629,20 +629,20 @@ export const vocabulary: Word[] = [
     "hanzi": "男",
     "pinyin": "nán",
     "thai": "ผู้ชาย, เพศชาย",
-    "emoji": "🥤"
+    "emoji": "👨"
   },
   {
     "no": 91,
     "hanzi": "男朋友",
     "pinyin": "nánpéngyou",
     "thai": "แฟนผู้ชาย",
-    "emoji": "🥤"
+    "emoji": "👨"
   },
   {
     "no": 92,
     "hanzi": "呢",
     "pinyin": "ne",
-    "thai": "ล่ะ (ค ำลงท้าย)",
+    "thai": "ล่ะ (คำลงท้าย)",
     "emoji": "🀄"
   },
   {
@@ -650,21 +650,21 @@ export const vocabulary: Word[] = [
     "hanzi": "能",
     "pinyin": "néng",
     "thai": "สามารถ",
-    "emoji": "🀄"
+    "emoji": "💪"
   },
   {
     "no": 94,
     "hanzi": "你",
     "pinyin": "nǐ",
     "thai": "คุณ, เธอ",
-    "emoji": "👥"
+    "emoji": "👉"
   },
   {
     "no": 95,
     "hanzi": "你好",
     "pinyin": "nǐ hǎo",
     "thai": "สวัสดี",
-    "emoji": "💬"
+    "emoji": "👋"
   },
   {
     "no": 96,
@@ -684,7 +684,7 @@ export const vocabulary: Word[] = [
     "no": 98,
     "hanzi": "您",
     "pinyin": "nín",
-    "thai": "คุณ (ค ำสุภาพ)",
+    "thai": "คุณ (คำสุภาพ)",
     "emoji": "👥"
   },
   {
@@ -692,14 +692,14 @@ export const vocabulary: Word[] = [
     "hanzi": "牛奶",
     "pinyin": "niúnǎi",
     "thai": "นมวัว",
-    "emoji": "🥤"
+    "emoji": "🥛"
   },
   {
     "no": 100,
     "hanzi": "女",
     "pinyin": "nǚ",
     "thai": "ผู้หญิง, เพศหญิง",
-    "emoji": "🀄"
+    "emoji": "👩"
   },
   {
     "no": 101,
@@ -713,14 +713,14 @@ export const vocabulary: Word[] = [
     "hanzi": "女朋友",
     "pinyin": "nǚpéngyou",
     "thai": "แฟนผู้หญิง",
-    "emoji": "🀄"
+    "emoji": "👩"
   },
   {
     "no": 103,
     "hanzi": "女士",
     "pinyin": "nǚshì",
     "thai": "สุภาพสตรี",
-    "emoji": "🀄"
+    "emoji": "👩"
   },
   {
     "no": 104,
@@ -734,13 +734,13 @@ export const vocabulary: Word[] = [
     "hanzi": "老师",
     "pinyin": "lǎoshī",
     "thai": "ครู, อาจารย์",
-    "emoji": "🀄"
+    "emoji": "👩‍🏫"
   },
   {
     "no": 106,
     "hanzi": "了",
     "pinyin": "le",
-    "thai": "แล้ว (ค ำช่วย)",
+    "thai": "แล้ว (คำช่วย)",
     "emoji": "🀄"
   },
   {
@@ -748,7 +748,7 @@ export const vocabulary: Word[] = [
     "hanzi": "冷",
     "pinyin": "lěng",
     "thai": "หนาว, เย็น",
-    "emoji": "🀄"
+    "emoji": "🥶"
   },
   {
     "no": 108,
@@ -762,35 +762,35 @@ export const vocabulary: Word[] = [
     "hanzi": "两",
     "pinyin": "liǎng",
     "thai": "สอง",
-    "emoji": "🀄"
+    "emoji": "2️⃣"
   },
   {
     "no": 110,
     "hanzi": "零",
     "pinyin": "líng",
     "thai": "ศูนย์",
-    "emoji": "🀄"
+    "emoji": "0️⃣"
   },
   {
     "no": 111,
     "hanzi": "六",
     "pinyin": "liù",
     "thai": "หก",
-    "emoji": "🀄"
+    "emoji": "6️⃣"
   },
   {
     "no": 112,
     "hanzi": "高兴",
     "pinyin": "gāoxìng",
     "thai": "ดีใจ",
-    "emoji": "🀄"
+    "emoji": "😊"
   },
   {
     "no": 113,
     "hanzi": "歌",
     "pinyin": "gē",
     "thai": "เพลง",
-    "emoji": "🀄"
+    "emoji": "🎵"
   },
   {
     "no": 114,
@@ -811,21 +811,21 @@ export const vocabulary: Word[] = [
     "hanzi": "给",
     "pinyin": "gěi",
     "thai": "ให้",
-    "emoji": "🀄"
+    "emoji": "🎁"
   },
   {
     "no": 117,
     "hanzi": "公司",
     "pinyin": "gōngsī",
     "thai": "บริษัท",
-    "emoji": "🀄"
+    "emoji": "🏢"
   },
   {
     "no": 118,
     "hanzi": "工作",
     "pinyin": "gōngzuò",
     "thai": "ทำงาน, งาน",
-    "emoji": "🀄"
+    "emoji": "💼"
   },
   {
     "no": 119,
@@ -853,42 +853,42 @@ export const vocabulary: Word[] = [
     "hanzi": "开",
     "pinyin": "kāi",
     "thai": "เปิด",
-    "emoji": "🀄"
+    "emoji": "🔓"
   },
   {
     "no": 123,
     "hanzi": "开车",
     "pinyin": "kāichē",
     "thai": "ขับรถ",
-    "emoji": "🀄"
+    "emoji": "🚗"
   },
   {
     "no": 124,
     "hanzi": "看",
     "pinyin": "kàn",
     "thai": "ดู, มอง",
-    "emoji": "🀄"
+    "emoji": "👀"
   },
   {
     "no": 125,
     "hanzi": "看病",
     "pinyin": "kànbìng",
     "thai": "ไปหาหมอ",
-    "emoji": "🀄"
+    "emoji": "🩺"
   },
   {
     "no": 126,
     "hanzi": "看见",
     "pinyin": "kànjiàn",
     "thai": "มองเห็น",
-    "emoji": "🀄"
+    "emoji": "👀"
   },
   {
     "no": 127,
     "hanzi": "可以",
     "pinyin": "kěyǐ",
     "thai": "สามารถ, ได้",
-    "emoji": "🀄"
+    "emoji": "✅"
   },
   {
     "no": 128,
@@ -923,14 +923,14 @@ export const vocabulary: Word[] = [
     "hanzi": "孩子",
     "pinyin": "háizi",
     "thai": "เด็ก, ลูก",
-    "emoji": "🀄"
+    "emoji": "🧒"
   },
   {
     "no": 133,
     "hanzi": "汉语",
     "pinyin": "Hànyǔ",
     "thai": "ภาษาจีน",
-    "emoji": "🀄"
+    "emoji": "🇨🇳"
   },
   {
     "no": 134,
@@ -951,28 +951,28 @@ export const vocabulary: Word[] = [
     "hanzi": "好吃",
     "pinyin": "hǎochī",
     "thai": "อร่อย",
-    "emoji": "🀄"
+    "emoji": "😋"
   },
   {
     "no": 137,
     "hanzi": "好看",
     "pinyin": "hǎokàn",
     "thai": "สวย, น่าดู",
-    "emoji": "🀄"
+    "emoji": "😍"
   },
   {
     "no": 138,
     "hanzi": "好听",
     "pinyin": "hǎotīng",
     "thai": "ไพเราะ",
-    "emoji": "🀄"
+    "emoji": "🎶"
   },
   {
     "no": 139,
     "hanzi": "好玩儿",
     "pinyin": "hǎowánr",
     "thai": "สนุก",
-    "emoji": "🀄"
+    "emoji": "🎡"
   },
   {
     "no": 140,
@@ -1014,7 +1014,7 @@ export const vocabulary: Word[] = [
     "hanzi": "回",
     "pinyin": "huí",
     "thai": "กลับ",
-    "emoji": "🀄"
+    "emoji": "↩️"
   },
   {
     "no": 146,
@@ -1035,14 +1035,14 @@ export const vocabulary: Word[] = [
     "hanzi": "鸡蛋",
     "pinyin": "jīdàn",
     "thai": "ไข่ไก่",
-    "emoji": "🍜"
+    "emoji": "🥚"
   },
   {
     "no": 149,
     "hanzi": "几",
     "pinyin": "jǐ",
     "thai": "กี่, เท่าไร",
-    "emoji": "🀄"
+    "emoji": "🔢"
   },
   {
     "no": 150,
@@ -1077,14 +1077,14 @@ export const vocabulary: Word[] = [
     "hanzi": "饺子",
     "pinyin": "jiǎozi",
     "thai": "เกี๊ยว",
-    "emoji": "🍜"
+    "emoji": "🥟"
   },
   {
     "no": 155,
     "hanzi": "叫",
     "pinyin": "jiào",
     "thai": "เรียก, ชื่อว่า",
-    "emoji": "🀄"
+    "emoji": "📣"
   },
   {
     "no": 156,
@@ -1112,28 +1112,28 @@ export const vocabulary: Word[] = [
     "hanzi": "九",
     "pinyin": "jiǔ",
     "thai": "เก้า",
-    "emoji": "🀄"
+    "emoji": "9️⃣"
   },
   {
     "no": 160,
     "hanzi": "觉得",
     "pinyin": "juéde",
     "thai": "รู้สึก, คิดว่า",
-    "emoji": "🀄"
+    "emoji": "🤔"
   },
   {
     "no": 161,
     "hanzi": "七",
     "pinyin": "qī",
     "thai": "เจ็ด",
-    "emoji": "🀄"
+    "emoji": "7️⃣"
   },
   {
     "no": 162,
     "hanzi": "起床",
     "pinyin": "qǐchuáng",
     "thai": "ตื่นนอน, ลุกจากเตียง",
-    "emoji": "🀄"
+    "emoji": "⏰"
   },
   {
     "no": 163,
@@ -1161,7 +1161,7 @@ export const vocabulary: Word[] = [
     "hanzi": "请",
     "pinyin": "qǐng",
     "thai": "เชิญ, กรุณา",
-    "emoji": "🀄"
+    "emoji": "🙏"
   },
   {
     "no": 167,
@@ -1175,7 +1175,7 @@ export const vocabulary: Word[] = [
     "hanzi": "去",
     "pinyin": "qù",
     "thai": "ไป",
-    "emoji": "🀄"
+    "emoji": "➡️"
   },
   {
     "no": 169,
@@ -1196,7 +1196,7 @@ export const vocabulary: Word[] = [
     "hanzi": "下",
     "pinyin": "xià",
     "thai": "ลง, ข้างล่าง",
-    "emoji": "🀄"
+    "emoji": "⬇️"
   },
   {
     "no": 172,
@@ -1210,7 +1210,7 @@ export const vocabulary: Word[] = [
     "hanzi": "下班",
     "pinyin": "xiàbān",
     "thai": "เลิกงาน",
-    "emoji": "🀄"
+    "emoji": "🕔"
   },
   {
     "no": 174,
@@ -1224,42 +1224,42 @@ export const vocabulary: Word[] = [
     "hanzi": "下午",
     "pinyin": "xiàwǔ",
     "thai": "ตอนบ่าย",
-    "emoji": "🀄"
+    "emoji": "🌇"
   },
   {
     "no": 176,
     "hanzi": "先生",
     "pinyin": "xiānsheng",
     "thai": "คุณผู้ชาย, นาย",
-    "emoji": "🥤"
+    "emoji": "🤵"
   },
   {
     "no": 177,
     "hanzi": "现在",
     "pinyin": "xiànzài",
     "thai": "ตอนนี้",
-    "emoji": "🀄"
+    "emoji": "⏰"
   },
   {
     "no": 178,
     "hanzi": "想",
     "pinyin": "xiǎng",
     "thai": "คิด, อยาก",
-    "emoji": "🀄"
+    "emoji": "💭"
   },
   {
     "no": 179,
     "hanzi": "小",
     "pinyin": "xiǎo",
     "thai": "เล็ก",
-    "emoji": "🀄"
+    "emoji": "🐜"
   },
   {
     "no": 180,
     "hanzi": "小朋友",
     "pinyin": "xiǎopéngyǒu",
     "thai": "เด็ก ๆ",
-    "emoji": "🀄"
+    "emoji": "🧒"
   },
   {
     "no": 181,
@@ -1294,28 +1294,28 @@ export const vocabulary: Word[] = [
     "hanzi": "写",
     "pinyin": "xiě",
     "thai": "เขียน",
-    "emoji": "🀄"
+    "emoji": "✍️"
   },
   {
     "no": 186,
     "hanzi": "谢谢",
     "pinyin": "xièxie",
     "thai": "ขอบคุณ",
-    "emoji": "👥"
+    "emoji": "🙏"
   },
   {
     "no": 187,
     "hanzi": "新",
     "pinyin": "xīn",
     "thai": "ใหม่",
-    "emoji": "🀄"
+    "emoji": "🆕"
   },
   {
     "no": 188,
     "hanzi": "星期",
     "pinyin": "xīngqī",
     "thai": "สัปดาห์",
-    "emoji": "🀄"
+    "emoji": "🗓️"
   },
   {
     "no": 189,
@@ -1336,7 +1336,7 @@ export const vocabulary: Word[] = [
     "hanzi": "休息",
     "pinyin": "xiūxi",
     "thai": "พักผ่อน",
-    "emoji": "🀄"
+    "emoji": "😴"
   },
   {
     "no": 192,
@@ -1378,7 +1378,7 @@ export const vocabulary: Word[] = [
     "hanzi": "热",
     "pinyin": "rè",
     "thai": "ร้อน",
-    "emoji": "🀄"
+    "emoji": "🥵"
   },
   {
     "no": 198,
@@ -1392,7 +1392,7 @@ export const vocabulary: Word[] = [
     "hanzi": "认识",
     "pinyin": "rènshi",
     "thai": "รู้จัก",
-    "emoji": "🀄"
+    "emoji": "🤝"
   },
   {
     "no": 200,
@@ -1406,21 +1406,21 @@ export const vocabulary: Word[] = [
     "hanzi": "再",
     "pinyin": "zài",
     "thai": "อีกครั้ง",
-    "emoji": "🀄"
+    "emoji": "🔁"
   },
   {
     "no": 202,
     "hanzi": "在",
     "pinyin": "zài",
-    "thai": "อยู่ที่, ก ำลัง",
-    "emoji": "🀄"
+    "thai": "อยู่ที่, กำลัง",
+    "emoji": "📍"
   },
   {
     "no": 203,
     "hanzi": "再见",
     "pinyin": "zàijiàn",
     "thai": "ลาก่อน",
-    "emoji": "💬"
+    "emoji": "👋"
   },
   {
     "no": 204,
@@ -1434,7 +1434,7 @@ export const vocabulary: Word[] = [
     "hanzi": "早饭",
     "pinyin": "zǎofàn",
     "thai": "อาหารเช้า",
-    "emoji": "🍜"
+    "emoji": "🥣"
   },
   {
     "no": 206,
@@ -1448,28 +1448,28 @@ export const vocabulary: Word[] = [
     "hanzi": "怎么",
     "pinyin": "zěnme",
     "thai": "อย่างไร",
-    "emoji": "🀄"
+    "emoji": "❓"
   },
   {
     "no": 208,
     "hanzi": "怎么样",
     "pinyin": "zěnmeyàng",
     "thai": "เป็นอย่างไร",
-    "emoji": "🀄"
+    "emoji": "❓"
   },
   {
     "no": 209,
     "hanzi": "找",
     "pinyin": "zhǎo",
     "thai": "หา",
-    "emoji": "🀄"
+    "emoji": "🔍"
   },
   {
     "no": 210,
     "hanzi": "这",
     "pinyin": "zhè",
     "thai": "นี้",
-    "emoji": "🀄"
+    "emoji": "👉"
   },
   {
     "no": 211,
@@ -1483,21 +1483,21 @@ export const vocabulary: Word[] = [
     "hanzi": "这个",
     "pinyin": "zhège",
     "thai": "อันนี้",
-    "emoji": "🀄"
+    "emoji": "👉"
   },
   {
     "no": 213,
     "hanzi": "这里",
     "pinyin": "zhèlǐ",
     "thai": "ที่นี่",
-    "emoji": "🀄"
+    "emoji": "📍"
   },
   {
     "no": 214,
     "hanzi": "这儿",
     "pinyin": "zhèr",
     "thai": "ที่นี่",
-    "emoji": "🀄"
+    "emoji": "📍"
   },
   {
     "no": 215,
@@ -1517,7 +1517,7 @@ export const vocabulary: Word[] = [
     "no": 217,
     "hanzi": "正在",
     "pinyin": "zhèngzài",
-    "thai": "ก ำลัง",
+    "thai": "กำลัง",
     "emoji": "🀄"
   },
   {
@@ -1532,28 +1532,28 @@ export const vocabulary: Word[] = [
     "hanzi": "知道",
     "pinyin": "zhīdào",
     "thai": "รู้",
-    "emoji": "🀄"
+    "emoji": "💡"
   },
   {
     "no": 220,
     "hanzi": "中国",
     "pinyin": "Zhōngguó",
     "thai": "ประเทศจีน",
-    "emoji": "🀄"
+    "emoji": "🇨🇳"
   },
   {
     "no": 221,
     "hanzi": "中文",
     "pinyin": "Zhōngwén",
     "thai": "ภาษาจีน",
-    "emoji": "🀄"
+    "emoji": "🇨🇳"
   },
   {
     "no": 222,
     "hanzi": "中午",
     "pinyin": "zhōngwǔ",
     "thai": "ตอนเที่ยง",
-    "emoji": "🀄"
+    "emoji": "🌞"
   },
   {
     "no": 223,
@@ -1574,7 +1574,7 @@ export const vocabulary: Word[] = [
     "hanzi": "住",
     "pinyin": "zhù",
     "thai": "อาศัยอยู่",
-    "emoji": "🀄"
+    "emoji": "🏠"
   },
   {
     "no": 226,
@@ -1588,34 +1588,34 @@ export const vocabulary: Word[] = [
     "hanzi": "字",
     "pinyin": "zì",
     "thai": "ตัวอักษร",
-    "emoji": "🀄"
+    "emoji": "🔤"
   },
   {
     "no": 228,
     "hanzi": "昨天",
     "pinyin": "zuótiān",
     "thai": "เมื่อวาน",
-    "emoji": "🀄"
+    "emoji": "📆"
   },
   {
     "no": 229,
     "hanzi": "坐",
     "pinyin": "zuò",
     "thai": "นั่ง",
-    "emoji": "🀄"
+    "emoji": "🪑"
   },
   {
     "no": 230,
     "hanzi": "做",
     "pinyin": "zuò",
-    "thai": "ท ำ",
-    "emoji": "🀄"
+    "thai": "ทำ",
+    "emoji": "🛠️"
   },
   {
     "no": 231,
     "hanzi": "做饭",
     "pinyin": "zuòfàn",
-    "thai": "ท ำอาหาร",
+    "thai": "ทำอาหาร",
     "emoji": "🍜"
   },
   {
@@ -1630,77 +1630,77 @@ export const vocabulary: Word[] = [
     "hanzi": "茶",
     "pinyin": "chá",
     "thai": "ชา",
-    "emoji": "🥤"
+    "emoji": "🍵"
   },
   {
     "no": 234,
     "hanzi": "唱",
     "pinyin": "chàng",
     "thai": "ร้องเพลง",
-    "emoji": "🀄"
+    "emoji": "🎤"
   },
   {
     "no": 235,
     "hanzi": "超市",
     "pinyin": "chāoshì",
     "thai": "ซูเปอร์มาร์เก็ต",
-    "emoji": "🀄"
+    "emoji": "🛒"
   },
   {
     "no": 236,
     "hanzi": "车",
     "pinyin": "chē",
     "thai": "รถ",
-    "emoji": "🀄"
+    "emoji": "🚗"
   },
   {
     "no": 237,
     "hanzi": "吃",
     "pinyin": "chī",
     "thai": "กิน",
-    "emoji": "🀄"
+    "emoji": "🍽️"
   },
   {
     "no": 238,
     "hanzi": "出租车",
     "pinyin": "chūzūchē",
     "thai": "รถแท็กซี่",
-    "emoji": "🀄"
+    "emoji": "🚕"
   },
   {
     "no": 239,
     "hanzi": "穿",
     "pinyin": "chuān",
     "thai": "สวมใส่",
-    "emoji": "🀄"
+    "emoji": "👕"
   },
   {
     "no": 240,
     "hanzi": "三",
     "pinyin": "sān",
     "thai": "สาม",
-    "emoji": "🀄"
+    "emoji": "3️⃣"
   },
   {
     "no": 241,
     "hanzi": "商店",
     "pinyin": "shāngdiàn",
     "thai": "ร้านค้า",
-    "emoji": "🀄"
+    "emoji": "🏬"
   },
   {
     "no": 242,
     "hanzi": "上",
     "pinyin": "shàng",
     "thai": "บน, ขึ้น",
-    "emoji": "🀄"
+    "emoji": "⬆️"
   },
   {
     "no": 243,
     "hanzi": "上班",
     "pinyin": "shàngbān",
     "thai": "ไปทำงาน",
-    "emoji": "🀄"
+    "emoji": "💼"
   },
   {
     "no": 244,
@@ -1728,35 +1728,35 @@ export const vocabulary: Word[] = [
     "hanzi": "少",
     "pinyin": "shǎo",
     "thai": "น้อย",
-    "emoji": "🀄"
+    "emoji": "➖"
   },
   {
     "no": 248,
     "hanzi": "谁",
     "pinyin": "shéi",
     "thai": "ใคร",
-    "emoji": "🀄"
+    "emoji": "❓"
   },
   {
     "no": 249,
     "hanzi": "什么",
     "pinyin": "shénme",
     "thai": "อะไร",
-    "emoji": "🀄"
+    "emoji": "❓"
   },
   {
     "no": 250,
     "hanzi": "生病",
     "pinyin": "shēngbìng",
     "thai": "เจ็บป่วย",
-    "emoji": "🀄"
+    "emoji": "🤒"
   },
   {
     "no": 251,
     "hanzi": "十",
     "pinyin": "shí",
     "thai": "สิบ",
-    "emoji": "🀄"
+    "emoji": "🔟"
   },
   {
     "no": 252,
@@ -1811,50 +1811,50 @@ export const vocabulary: Word[] = [
     "no": 259,
     "hanzi": "水",
     "pinyin": "shuǐ",
-    "thai": "น ้ำ",
-    "emoji": "🀄"
+    "thai": "น้ำ",
+    "emoji": "💧"
   },
   {
     "no": 260,
     "hanzi": "水果",
     "pinyin": "shuǐguǒ",
     "thai": "ผลไม้",
-    "emoji": "🍜"
+    "emoji": "🍎"
   },
   {
     "no": 261,
     "hanzi": "睡",
     "pinyin": "shuì",
     "thai": "นอน",
-    "emoji": "🀄"
+    "emoji": "😴"
   },
   {
     "no": 262,
     "hanzi": "睡觉",
     "pinyin": "shuìjiào",
     "thai": "นอนหลับ",
-    "emoji": "🀄"
+    "emoji": "🛌"
   },
   {
     "no": 263,
     "hanzi": "说",
     "pinyin": "shuō",
     "thai": "พูด",
-    "emoji": "🀄"
+    "emoji": "🗣️"
   },
   {
     "no": 264,
     "hanzi": "说话",
     "pinyin": "shuōhuà",
     "thai": "พูดคุย",
-    "emoji": "🀄"
+    "emoji": "💬"
   },
   {
     "no": 265,
     "hanzi": "四",
     "pinyin": "sì",
     "thai": "สี่",
-    "emoji": "🀄"
+    "emoji": "4️⃣"
   },
   {
     "no": 266,
@@ -1882,7 +1882,7 @@ export const vocabulary: Word[] = [
     "hanzi": "玩",
     "pinyin": "wán",
     "thai": "เล่น",
-    "emoji": "🀄"
+    "emoji": "🎮"
   },
   {
     "no": 270,
@@ -1917,35 +1917,35 @@ export const vocabulary: Word[] = [
     "hanzi": "问",
     "pinyin": "wèn",
     "thai": "ถาม",
-    "emoji": "🀄"
+    "emoji": "🙋"
   },
   {
     "no": 275,
     "hanzi": "问题",
     "pinyin": "wèntí",
     "thai": "คำถาม, ปัญหา",
-    "emoji": "🀄"
+    "emoji": "❓"
   },
   {
     "no": 276,
     "hanzi": "我",
     "pinyin": "wǒ",
     "thai": "ฉัน",
-    "emoji": "🀄"
+    "emoji": "🙋"
   },
   {
     "no": 277,
     "hanzi": "我们",
     "pinyin": "wǒmen",
     "thai": "พวกเรา",
-    "emoji": "🀄"
+    "emoji": "👨‍👩‍👧"
   },
   {
     "no": 278,
     "hanzi": "五",
     "pinyin": "wǔ",
     "thai": "ห้า",
-    "emoji": "🀄"
+    "emoji": "5️⃣"
   },
   {
     "no": 279,
@@ -1973,28 +1973,28 @@ export const vocabulary: Word[] = [
     "hanzi": "一",
     "pinyin": "yī",
     "thai": "หนึ่ง",
-    "emoji": "🀄"
+    "emoji": "1️⃣"
   },
   {
     "no": 283,
     "hanzi": "衣服",
     "pinyin": "yīfu",
     "thai": "เสื้อผ้า",
-    "emoji": "🀄"
+    "emoji": "👚"
   },
   {
     "no": 284,
     "hanzi": "医生",
     "pinyin": "yīshēng",
     "thai": "แพทย์",
-    "emoji": "🀄"
+    "emoji": "👨‍⚕️"
   },
   {
     "no": 285,
     "hanzi": "医院",
     "pinyin": "yīyuàn",
     "thai": "โรงพยาบาล",
-    "emoji": "🀄"
+    "emoji": "🏥"
   },
   {
     "no": 286,
@@ -2015,7 +2015,7 @@ export const vocabulary: Word[] = [
     "hanzi": "椅子",
     "pinyin": "yǐzi",
     "thai": "เก้าอี้",
-    "emoji": "🀄"
+    "emoji": "🪑"
   },
   {
     "no": 289,
@@ -2028,7 +2028,7 @@ export const vocabulary: Word[] = [
     "no": 290,
     "hanzi": "一些",
     "pinyin": "yìxiē",
-    "thai": "บางส่วน, จ ำนวนหนึ่ง",
+    "thai": "บางส่วน, จำนวนหนึ่ง",
     "emoji": "🀄"
   },
   {
@@ -2099,7 +2099,7 @@ export const vocabulary: Word[] = [
     "hanzi": "二",
     "pinyin": "èr",
     "thai": "สอง",
-    "emoji": "🀄"
+    "emoji": "2️⃣"
   }
 ];
 export const sets = Array.from({length:6},(_,i)=>({id:i+1,title:`ชุดที่ ${i+1}`,from:i*50+1,to:(i+1)*50}));
