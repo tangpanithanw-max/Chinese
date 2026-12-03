@@ -1,11 +1,14 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from './supabase';
 
 type Slot = { enrollment_id: string; class_name: string; student_no: number; student_code: string; display_name: string; is_active: boolean; must_change_pin: boolean };
-type Term = { id: number; name: string; is_active: boolean; academic_years: { name: string } | null };
+type Term = { id: number; name: string; is_active: boolean; year_name: string; slots: number };
 type PinRow = { r_class: string; r_no: number; r_code: string; r_pin: string };
+type Mode = 'empty' | 'copy' | 'promote';
 
+const TERM_NAMES = ['ภาคเรียนที่ 1', 'ภาคเรียนที่ 2', 'ภาคฤดูร้อน'];
 const classOrder = (a: string, b: string) => a.localeCompare(b, 'th', { numeric: true });
+const fileStamp = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 async function downloadPins(rows: PinRow[], fileName: string) {
   const XLSX = await import('xlsx');
@@ -27,13 +30,16 @@ export default function TeacherAdmin({ notify }: { notify: (m: string) => void }
   const [slots, setSlots] = useState<Slot[]>([]);
   const [terms, setTerms] = useState<Term[]>([]);
   const [totals, setTotals] = useState({ all: 0, active: 0 });
+  const [defaultPin, setDefaultPin] = useState('123456');
+  const [fYear, setFYear] = useState(''); const [fTerm, setFTerm] = useState(TERM_NAMES[0]); const [fMode, setFMode] = useState<Mode>('empty');
+
+  const current = terms.find(t => t.is_active);
 
   const loadClasses = useCallback(async () => {
     if (!supabase) return;
-    const { data } = await supabase.from('classes').select('class_name');
+    const { data } = await supabase.from('teacher_classes').select('class_name');
     const list = (data || []).map((r: any) => r.class_name as string).sort(classOrder);
-    setClasses(list);
-    setCls(c => c || list[0] || '');
+    setClasses(list); setCls(c => c || list[0] || '');
   }, []);
   const loadRoster = useCallback(async (c: string) => {
     if (!supabase || !c) return;
@@ -42,23 +48,36 @@ export default function TeacherAdmin({ notify }: { notify: (m: string) => void }
   }, [notify]);
   const loadTerms = useCallback(async () => {
     if (!supabase) return;
-    const { data } = await supabase.from('academic_terms').select('id,name,is_active,academic_years(name)').order('id', { ascending: false });
-    setTerms((data || []) as any);
-    const { data: all } = await supabase.from('teacher_roster').select('is_active');
+    const { data, error } = await supabase.from('teacher_terms').select('*').order('id', { ascending: false });
+    if (error) notify(error.message);
+    setTerms(((data || []) as any[]).map(t => ({ ...t, slots: Number(t.slots) })));
+    const { data: all } = await supabase.from('teacher_roster').select('is_active').limit(5000);
     setTotals({ all: (all || []).length, active: (all || []).filter((r: any) => r.is_active).length });
-  }, []);
+  }, [notify]);
+  const reloadAll = useCallback(async () => { await loadClasses(); await loadTerms(); await loadRoster(cls); }, [loadClasses, loadTerms, loadRoster, cls]);
 
   useEffect(() => { loadClasses(); loadTerms(); }, [loadClasses, loadTerms]);
   useEffect(() => { loadRoster(cls); }, [cls, loadRoster]);
 
-  const current = terms.find(t => t.is_active);
-  const yearName = current?.academic_years?.name || '';
+  // ข้อเสนอภาคเรียนถัดไป
+  const suggestion = useMemo(() => {
+    const beYear = String(new Date().getFullYear() + 543);
+    if (!current) return { year: beYear, term: TERM_NAMES[0], mode: 'empty' as Mode, label: '' };
+    const y = Number(current.year_name);
+    const isNum = /^\d+$/.test(current.year_name);
+    if (current.name.includes('2') && isNum) return { year: String(y + 1), term: TERM_NAMES[0], mode: 'promote' as Mode, label: `ปีการศึกษา ${y + 1} · ${TERM_NAMES[0]} (เลื่อนชั้น)` };
+    if (current.name.includes('1')) return { year: current.year_name, term: TERM_NAMES[1], mode: 'copy' as Mode, label: `ปีการศึกษา ${current.year_name} · ${TERM_NAMES[1]}` };
+    return { year: current.year_name, term: '', mode: 'copy' as Mode, label: '' };
+  }, [current]);
+  useEffect(() => { setFYear(suggestion.year); setFTerm(suggestion.term || TERM_NAMES[0]); setFMode(current ? suggestion.mode : 'empty'); }, [suggestion, current]);
 
   const run = async (fn: () => Promise<void>) => {
     setBusy(true);
     try { await fn(); } catch (e: any) { notify(e.message || 'เกิดข้อผิดพลาด'); } finally { setBusy(false); }
   };
+  const pinOk = (p: string) => p === '' || /^\d{4,8}$/.test(p);
 
+  /* ---------- นักเรียน / ล็อก ---------- */
   const setRange = (from: number, to: number, active: boolean) => run(async () => {
     const { data, error } = await supabase!.rpc('admin_set_active_range', { p_class_name: cls, p_from: from, p_to: to, p_active: active });
     if (error) throw error;
@@ -75,48 +94,79 @@ export default function TeacherAdmin({ notify }: { notify: (m: string) => void }
     setRange(from, to, active);
   };
   const resetPin = (s: Slot) => {
-    if (!window.confirm(`รีเซ็ต PIN ของ ${cls} เลขที่ ${s.student_no} (${s.display_name})?\nระบบจะสร้าง PIN ใหม่ให้ และบังคับให้นักเรียนเปลี่ยนตอนเข้าครั้งหน้า`)) return;
+    const p = window.prompt(`รีเซ็ต PIN ของ ${cls} เลขที่ ${s.student_no} (${s.display_name})\nพิมพ์ PIN ใหม่ (ตัวเลข 4-8 หลัก) หรือเว้นว่างให้ระบบสุ่ม\nนักเรียนจะถูกบังคับเปลี่ยน PIN ตอนเข้าครั้งหน้า`, defaultPin);
+    if (p === null) return;
+    if (!pinOk(p.trim())) { notify('PIN ต้องเป็นตัวเลข 4-8 หลัก'); return; }
     run(async () => {
-      const { data, error } = await supabase!.rpc('admin_reset_pin', { p_enrollment_id: s.enrollment_id });
+      const { data, error } = await supabase!.rpc('admin_reset_pin', { p_enrollment_id: s.enrollment_id, p_pin: p.trim() || null });
       if (error) throw error;
       window.prompt(`PIN ใหม่ของ ${cls} เลขที่ ${s.student_no} (คัดลอกแล้วแจ้งนักเรียน — ระบบไม่เก็บ PIN ไว้ดูย้อนหลัง)`, data as string);
       await loadRoster(cls);
     });
   };
+  const clearScores = (s: Slot) => {
+    if (!window.confirm(`ล้างคะแนนทั้งหมดของ ${cls} เลขที่ ${s.student_no} (${s.display_name}) ?\nชื่อและ PIN ยังอยู่ แต่คะแนนและคำตอบทุกชุดจะหาย กู้คืนไม่ได้`)) return;
+    run(async () => {
+      const { data, error } = await supabase!.rpc('admin_clear_scores', { p_enrollment_id: s.enrollment_id });
+      if (error) throw error;
+      notify(`ล้างคะแนนแล้ว (${data} ชุด)`);
+    });
+  };
+
+  /* ---------- ภาคเรียน ---------- */
+  const activate = (id: number) => {
+    const t = terms.find(x => x.id === id); if (!t || t.is_active) return;
+    if (!window.confirm(`เปลี่ยนภาคเรียนปัจจุบันเป็น "${t.year_name} · ${t.name}" ?\nนักเรียนทุกคนต้องเข้าสู่ระบบใหม่ และจะเห็นข้อมูลของภาคเรียนนั้น`)) return;
+    run(async () => { const { error } = await supabase!.rpc('admin_activate_term', { p_term_id: id }); if (error) throw error; notify(`ภาคเรียนปัจจุบัน: ${t.year_name} · ${t.name}`); await reloadAll(); });
+  };
+  const renameTerm = () => {
+    if (!current) return;
+    const y = window.prompt('ปีการศึกษา (แก้ได้ เช่น 2569):', current.year_name); if (!y) return;
+    const n = window.prompt('ชื่อภาคเรียน (เช่น ภาคเรียนที่ 2):', current.name); if (!n) return;
+    run(async () => { const { error } = await supabase!.rpc('admin_rename_term', { p_term_id: current.id, p_year_name: y, p_term_name: n }); if (error) throw error; notify(`แก้เป็น ${y} · ${n} แล้ว`); await reloadAll(); });
+  };
+  const modeText: Record<Mode, string> = {
+    empty: 'เริ่มว่าง ไม่มีนักเรียน (แล้วกด "สร้างช่องนักเรียน" ต่อ)',
+    copy: 'คัดลอกนักเรียนจากภาคเรียนปัจจุบัน (ห้อง/เลขที่/ชื่อ/PIN เดิม)',
+    promote: 'คัดลอกและเลื่อนชั้น (ม.4→ม.5, ม.5→ม.6, ม.6 จบ + สร้างช่อง ม.4 ใหม่)'
+  };
+  const openTerm = () => {
+    const y = fYear.trim();
+    if (!y) { notify('กรุณากรอกปีการศึกษา'); return; }
+    if (!pinOk(defaultPin.trim())) { notify('PIN เริ่มต้นต้องเป็นตัวเลข 4-8 หลัก'); return; }
+    const msg = `เปิด "${y} · ${fTerm}" ?\n• ${modeText[fMode]}\n• คะแนนของภาคเรียนใหม่เริ่มนับใหม่ (ภาคเรียนเก่าเก็บไว้ครบ)\n• ทุกคนต้องเข้าสู่ระบบใหม่${fMode !== 'empty' ? '\n\nแนะนำ: กด "สำรองข้อมูล" ก่อน' : ''}`;
+    if (!window.confirm(msg)) return;
+    run(async () => {
+      const { data, error } = await supabase!.rpc('admin_open_term', { p_year_name: y, p_term_name: fTerm, p_mode: fMode, p_pin: defaultPin.trim() || null });
+      if (error) throw error;
+      const rows = (data || []) as PinRow[];
+      if (rows.length && !defaultPin.trim()) await downloadPins(rows, `pin-ม4-ใหม่-${y}.xlsx`);
+      notify(`เปิด ${y} · ${fTerm} แล้ว${rows.length ? ` และสร้างช่อง ม.4 ใหม่ ${rows.length} คน${defaultPin.trim() ? ` (PIN เริ่มต้น ${defaultPin.trim()})` : ' (ดาวน์โหลดรายการ PIN แล้ว)'}` : ''}`);
+      await reloadAll();
+    });
+  };
   const generateAll = () => {
-    if (!window.confirm('สร้างช่องนักเรียนที่ยังขาดในทุกห้อง (ห้องละ 40 คน) ของภาคเรียนปัจจุบัน?\nระบบจะดาวน์โหลดไฟล์ Excel รายการ PIN เริ่มต้น เก็บไฟล์นี้ไว้ให้ดี')) return;
+    if (!current) { notify('ยังไม่มีภาคเรียนที่เปิดใช้งาน กรุณาเปิดภาคเรียนก่อน'); return; }
+    if (!pinOk(defaultPin.trim())) { notify('PIN เริ่มต้นต้องเป็นตัวเลข 4-8 หลัก'); return; }
+    if (!window.confirm(`สร้างช่องนักเรียนที่ยังขาดในทุกห้อง (ห้องละ 40 คน) ของ ${current.year_name} · ${current.name} ?\n${defaultPin.trim() ? `ทุกคนใช้ PIN เริ่มต้น ${defaultPin.trim()} (ต้องเปลี่ยนเองตอนเข้าครั้งแรก)` : 'ระบบสุ่ม PIN ให้คนละ 6 หลัก และดาวน์โหลดเป็น Excel'}`)) return;
     run(async () => {
-      const { data, error } = await supabase!.rpc('admin_generate_all', { p_count: 40 });
+      const { data, error } = await supabase!.rpc('admin_generate_all', { p_count: 40, p_pin: defaultPin.trim() || null });
       if (error) throw error;
       const rows = (data || []) as PinRow[];
-      if (rows.length) { await downloadPins(rows, `pin-start-${yearName}.xlsx`); notify(`สร้างช่องใหม่ ${rows.length} ช่อง และดาวน์โหลดรายการ PIN แล้ว`); }
-      else notify('ทุกห้องมีช่องครบแล้ว ไม่มีช่องใหม่ให้สร้าง');
-      await loadRoster(cls); await loadTerms();
+      if (!rows.length) notify('ทุกห้องมีช่องครบแล้ว ไม่มีช่องใหม่ให้สร้าง');
+      else if (defaultPin.trim()) notify(`สร้างช่องใหม่ ${rows.length} ช่อง PIN เริ่มต้นของทุกคนคือ ${defaultPin.trim()}`);
+      else { await downloadPins(rows, `pin-start-${current.year_name}.xlsx`); notify(`สร้างช่องใหม่ ${rows.length} ช่อง และดาวน์โหลดรายการ PIN แล้ว`); }
+      await reloadAll();
     });
   };
-  const openNextTerm = () => {
-    const name = window.prompt(`เปิดภาคเรียนถัดไปของปีการศึกษา ${yearName}\nชื่อภาคเรียนใหม่:`, 'ภาคเรียนที่ 2'); if (!name) return;
-    if (!window.confirm(`ยืนยันเปิด "${yearName} · ${name}" ?\n• นักเรียนทุกคนอยู่ห้อง/เลขที่เดิม และใช้ PIN เดิม\n• คะแนนเริ่มนับใหม่ (คะแนนภาคเรียนเก่ายังเก็บไว้)\n• ทุกคนต้องเข้าสู่ระบบใหม่`)) return;
-    run(async () => {
-      const { error } = await supabase!.rpc('admin_open_term', { p_year_name: yearName, p_term_name: name, p_promote: false });
-      if (error) throw error;
-      notify(`เปิด ${yearName} · ${name} แล้ว`); await loadTerms(); await loadRoster(cls);
-    });
+  const applyDefaultPin = () => {
+    const p = defaultPin.trim();
+    if (!/^\d{4,8}$/.test(p)) { notify('กรอก PIN เริ่มต้น (ตัวเลข 4-8 หลัก) ก่อน'); return; }
+    if (!window.confirm(`ตั้ง PIN ของ "ทุกคนที่ยังไม่เคยตั้ง PIN เอง" ในภาคเรียนปัจจุบันเป็น ${p} ?\nคนที่เปลี่ยน PIN เองแล้วจะไม่ถูกแตะ`)) return;
+    run(async () => { const { data, error } = await supabase!.rpc('admin_set_default_pin', { p_pin: p }); if (error) throw error; notify(`ตั้ง PIN ${p} ให้ ${data} คนแล้ว`); await loadRoster(cls); });
   };
-  const openNewYear = () => {
-    const guess = /^\d+$/.test(yearName) ? String(Number(yearName) + 1) : '';
-    const y = window.prompt('ปีการศึกษาใหม่ (เช่น 2570):', guess); if (!y) return;
-    const name = window.prompt('ชื่อภาคเรียนแรกของปีใหม่:', 'ภาคเรียนที่ 1'); if (!name) return;
-    if (!window.confirm(`ยืนยันเปิดปีการศึกษา ${y} · ${name} และเลื่อนชั้น?\n• ม.4 → ม.5, ม.5 → ม.6 (ห้องเดิม เลขที่เดิม)\n• ม.6 จบการศึกษา (ข้อมูลเก่ายังเก็บไว้)\n• สร้างช่อง ม.4 ใหม่ 4 ห้อง × 40 คน พร้อม PIN เริ่มต้น (ดาวน์โหลดเป็น Excel)\n• ทุกคนต้องเข้าสู่ระบบใหม่\n\nแนะนำ: กด "สำรองคะแนนทั้งหมด" ก่อน`)) return;
-    run(async () => {
-      const { data, error } = await supabase!.rpc('admin_open_term', { p_year_name: y, p_term_name: name, p_promote: true });
-      if (error) throw error;
-      const rows = (data || []) as PinRow[];
-      if (rows.length) await downloadPins(rows, `pin-ม4-ใหม่-${y}.xlsx`);
-      notify(`เปิดปีการศึกษา ${y} แล้ว${rows.length ? ` และดาวน์โหลด PIN ม.4 ใหม่ ${rows.length} คน` : ''}`);
-      await loadTerms(); await loadClasses(); await loadRoster(cls);
-    });
-  };
+
+  /* ---------- สำรอง / ล้างข้อมูล ---------- */
   const exportBackup = () => run(async () => {
     const { data, error } = await supabase!.from('teacher_backup').select('*').limit(50000);
     if (error) throw error;
@@ -127,10 +177,21 @@ export default function TeacherAdmin({ notify }: { notify: (m: string) => void }
     }));
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'สำรองคะแนน');
-    const d = new Date(); const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    XLSX.writeFile(wb, `chinese-quest-backup-${stamp}.xlsx`);
+    XLSX.writeFile(wb, `chinese-quest-backup-${fileStamp()}.xlsx`);
     notify(`ดาวน์โหลดไฟล์สำรองแล้ว (${rows.length} แถว)`);
   });
+  const clearAll = () => {
+    const t = window.prompt(`ล้างคะแนนของนักเรียน "ทุกคน" ในภาคเรียนปัจจุบัน (${current ? `${current.year_name} · ${current.name}` : '-'})\nรายชื่อ ชื่อ และ PIN ยังอยู่ แต่คะแนนและคำตอบทุกชุดจะหาย กู้คืนไม่ได้\n\nพิมพ์คำว่า ล้างคะแนน เพื่อยืนยัน`);
+    if (t === null) return;
+    if (t.trim() !== 'ล้างคะแนน') { notify('พิมพ์ไม่ตรง ยกเลิกแล้ว'); return; }
+    run(async () => { const { data, error } = await supabase!.rpc('admin_clear_all_scores'); if (error) throw error; notify(`ล้างคะแนนแล้ว (${data} ชุด)`); });
+  };
+  const wipeAll = () => {
+    const t = window.prompt('⚠️ ลบข้อมูลทั้งหมดเพื่อเริ่มใหม่\nจะลบ: นักเรียนทุกคน คะแนน ภาคเรียน และปีการศึกษาทั้งหมด (ทุกปี)\nจะเก็บ: ห้อง ม.4–ม.6, คำศัพท์ และบัญชีครู\nกู้คืนไม่ได้ — ควรกดสำรองคะแนนก่อน\n\nพิมพ์คำว่า ลบทั้งหมด เพื่อยืนยัน');
+    if (t === null) return;
+    if (t.trim() !== 'ลบทั้งหมด') { notify('พิมพ์ไม่ตรง ยกเลิกแล้ว'); return; }
+    run(async () => { const { error } = await supabase!.rpc('admin_wipe_all', { p_confirm: 'ลบทั้งหมด' }); if (error) throw error; notify('ลบข้อมูลทั้งหมดแล้ว ไปที่แท็บ "ภาคเรียน" เพื่อตั้งภาคเรียนเริ่มต้นใหม่'); await reloadAll(); setSlots([]); });
+  };
 
   const stat = (s: Slot) => !s.is_active ? '🔒 ล็อก' : s.must_change_pin ? 'ยังไม่เคยตั้ง PIN' : '✅ ใช้งานแล้ว';
   const used = slots.filter(s => s.is_active && !s.must_change_pin).length;
@@ -139,8 +200,9 @@ export default function TeacherAdmin({ notify }: { notify: (m: string) => void }
     <div className="subtabs">
       <button className={tab === 'roster' ? 'on' : ''} onClick={() => setTab('roster')}>👥 นักเรียน / ล็อก</button>
       <button className={tab === 'term' ? 'on' : ''} onClick={() => setTab('term')}>📅 ภาคเรียน</button>
-      <button className={tab === 'backup' ? 'on' : ''} onClick={() => setTab('backup')}>💾 สำรองข้อมูล</button>
+      <button className={tab === 'backup' ? 'on' : ''} onClick={() => setTab('backup')}>💾 สำรอง / ล้างข้อมูล</button>
     </div>
+    <div className="term-badge">{current ? <>📅 ปีการศึกษา <b>{current.year_name}</b> · <b>{current.name}</b></> : <>⚠️ ยังไม่ได้ตั้งภาคเรียนปัจจุบัน — ไปที่แท็บ "ภาคเรียน"</>}</div>
 
     {tab === 'roster' && <>
       <div className="filters">
@@ -156,23 +218,55 @@ export default function TeacherAdmin({ notify }: { notify: (m: string) => void }
           <td className="row-actions">
             <button className="outline sm" disabled={busy} onClick={() => setRange(s.student_no, s.student_no, !s.is_active)}>{s.is_active ? 'ล็อก' : 'ปลดล็อก'}</button>
             <button className="outline sm" disabled={busy} onClick={() => resetPin(s)}>รีเซ็ต PIN</button>
+            <button className="outline sm" disabled={busy} onClick={() => clearScores(s)}>ล้างคะแนน</button>
           </td></tr>)}
       </tbody></table></div>
     </>}
 
     {tab === 'term' && <>
-      <div className="term-now"><small>ภาคเรียนที่เปิดใช้งานตอนนี้</small><b>{current ? `ปีการศึกษา ${yearName} · ${current.name}` : 'ยังไม่มี'}</b><span>ช่องนักเรียน {totals.all} · ใช้งาน {totals.active} · ล็อก {totals.all - totals.active}</span></div>
-      <div className="term-actions">
-        <div><h4>1) สร้างช่องนักเรียน (ครั้งแรก)</h4><p>สร้างเลขที่ 1–40 ให้ครบทุกห้อง (ม.4–ม.6 ปีละ 4 ห้อง) พร้อม PIN เริ่มต้นสุ่มคนละ 6 หลัก ดาวน์โหลดเป็น Excel แยกชีตตามห้อง นักเรียนจะตั้งชื่อและเปลี่ยน PIN เองตอนเข้าครั้งแรก</p><button className="primary-sm" disabled={busy} onClick={generateAll}>สร้างช่องนักเรียนที่ยังขาด</button></div>
-        <div><h4>2) เปิดภาคเรียนถัดไป (ปีเดิม)</h4><p>เช่น ภาคเรียนที่ 1 → 2 นักเรียนอยู่ห้องเดิม เลขที่เดิม PIN เดิม คะแนนเริ่มใหม่ ข้อมูลภาคเรียนเก่าเก็บไว้ครบ</p><button className="primary-sm" disabled={busy || !current} onClick={openNextTerm}>เปิดภาคเรียนถัดไป</button></div>
-        <div><h4>3) เปิดปีการศึกษาใหม่ + เลื่อนชั้น</h4><p>ม.4→ม.5, ม.5→ม.6, ม.6 จบ และสร้างช่อง ม.4 ใหม่พร้อม PIN ทำปีละครั้งตอนเปิดเทอม 1</p><button className="primary-sm" disabled={busy || !current} onClick={openNewYear}>เปิดปีการศึกษาใหม่</button></div>
+      <div className="term-now">
+        <small>ภาคเรียนปัจจุบัน (นักเรียนจะเข้าเล่นในภาคเรียนนี้)</small>
+        <b>{current ? `ปีการศึกษา ${current.year_name} · ${current.name}` : 'ยังไม่มี — เปิดภาคเรียนด้านล่าง'}</b>
+        <span>ช่องนักเรียน {totals.all} · ใช้งาน {totals.active} · ล็อก {totals.all - totals.active}</span>
+        <div className="term-pick">
+          <label>เลือกภาคเรียนปัจจุบัน</label>
+          <select value={current?.id ?? ''} disabled={busy || terms.length === 0} onChange={e => activate(Number(e.target.value))}>
+            {!current && <option value="" disabled>— ยังไม่ได้เลือก —</option>}
+            {terms.map(t => <option key={t.id} value={t.id}>{t.year_name} · {t.name} ({t.slots} ช่อง){t.is_active ? ' ★ ปัจจุบัน' : ''}</option>)}
+          </select>
+          {current && <button className="outline sm" disabled={busy} onClick={renameTerm}>✏️ แก้ชื่อปี/ภาคเรียนนี้</button>}
+        </div>
       </div>
-      <p className="hint-line">ก่อนกดข้อ 2 หรือ 3 ควรกด "สำรองข้อมูล" ก่อนทุกครั้ง</p>
+
+      <div className="term-actions">
+        <div>
+          <h4>เปิดภาคเรียนใหม่</h4>
+          {current && suggestion.label && <p className="suggest">💡 แนะนำถัดไป: <b>{suggestion.label}</b> <button className="outline sm" onClick={() => { setFYear(suggestion.year); setFTerm(suggestion.term); setFMode(suggestion.mode); }}>ใช้ค่าที่แนะนำ</button></p>}
+          <div className="form-row">
+            <label>ปีการศึกษา <input value={fYear} onChange={e => setFYear(e.target.value)} placeholder="เช่น 2569" /></label>
+            <label>ภาคเรียน <select value={fTerm} onChange={e => setFTerm(e.target.value)}>{TERM_NAMES.map(n => <option key={n}>{n}</option>)}</select></label>
+          </div>
+          {current ? <div className="radio-list">{(['copy', 'promote', 'empty'] as Mode[]).map(m => <label key={m}><input type="radio" name="mode" checked={fMode === m} onChange={() => setFMode(m)} /> {modeText[m]}</label>)}</div> : <p>ยังไม่มีภาคเรียนเดิม จะเริ่มแบบว่าง แล้วกดสร้างช่องนักเรียนด้านล่าง</p>}
+          <button className="primary-sm" disabled={busy} onClick={openTerm}>เปิดภาคเรียนนี้</button>
+        </div>
+
+        <div>
+          <h4>ช่องนักเรียนและ PIN เริ่มต้น</h4>
+          <p>สร้างเลขที่ 1–40 ให้ครบทุกห้อง (ม.4–ม.6 ปีละ 4 ห้อง) ทุกคนใช้ PIN เริ่มต้นเดียวกัน แล้วต้องเปลี่ยน PIN และตั้งชื่อเองตอนเข้าครั้งแรก เว้นช่องว่างไว้ ระบบจะสุ่มคนละ 6 หลักและดาวน์โหลดเป็น Excel</p>
+          <div className="form-row"><label>PIN เริ่มต้น <input value={defaultPin} inputMode="numeric" maxLength={8} onChange={e => setDefaultPin(e.target.value)} placeholder="ว่าง = สุ่ม" /></label></div>
+          <div className="btn-row">
+            <button className="primary-sm" disabled={busy} onClick={generateAll}>สร้างช่องนักเรียนที่ยังขาด</button>
+            <button className="outline" disabled={busy} onClick={applyDefaultPin}>ตั้ง PIN นี้ให้คนที่ยังไม่เคยตั้ง PIN เอง</button>
+          </div>
+          <p className="hint-line">⚠️ PIN เดียวกันทุกคน = เพื่อนเข้าช่องของคนอื่นแล้วเปลี่ยน PIN ก่อนเจ้าตัวได้ ถ้าเกิดขึ้น ใช้ "รีเซ็ต PIN" ที่แท็บนักเรียน และตรวจคอลัมน์ "ยังไม่เคยตั้ง PIN" หลังคาบแรก</p>
+        </div>
+      </div>
     </>}
 
     {tab === 'backup' && <div className="term-actions">
-      <div><h4>สำรองคะแนนทั้งหมด</h4><p>ดาวน์โหลดคะแนนทุกปีการศึกษา ทุกภาคเรียน ทุกห้อง เป็นไฟล์ Excel ไฟล์เดียว แนะนำให้ทำทุกสัปดาห์ช่วงที่ใช้งาน และก่อนเปลี่ยนภาคเรียน/ปีการศึกษา เก็บไว้ในที่อื่นด้วย เช่น Google Drive</p><button className="primary-sm" disabled={busy} onClick={exportBackup}>⬇ สำรองคะแนนทั้งหมด (Excel)</button></div>
-      <div><h4>เช็กว่าโปรเจกต์ Supabase ไม่ถูกหยุด</h4><p>Supabase แพ็กเกจฟรีจะหยุดโปรเจกต์ถ้าแทบไม่มีการใช้งานต่อเนื่อง 7 วัน ถ้าโปรเจกต์ถูกหยุด นักเรียนจะเข้าเกมไม่ได้ ดูวิธีป้องกันและวิธีกู้คืนได้ในคำแนะนำที่ผมให้ในแชต</p></div>
+      <div><h4>สำรองคะแนนทั้งหมด</h4><p>ดาวน์โหลดคะแนนทุกปีการศึกษา ทุกภาคเรียน ทุกห้อง เป็นไฟล์ Excel ไฟล์เดียว แนะนำทุกสัปดาห์ช่วงใช้งาน และก่อนเปลี่ยนภาคเรียน/ปี เก็บไว้ที่อื่นด้วย เช่น Google Drive</p><button className="primary-sm" disabled={busy} onClick={exportBackup}>⬇ สำรองคะแนนทั้งหมด (Excel)</button></div>
+      <div className="danger"><h4>🧹 ล้างคะแนนทุกคน (ภาคเรียนปัจจุบัน)</h4><p>ใช้หลังทดลองระบบ เก็บรายชื่อ ชื่อ และ PIN ไว้ ล้างเฉพาะคะแนนและคำตอบ ล้างรายคนได้ที่แท็บ "นักเรียน / ล็อก"</p><button className="outline" disabled={busy} onClick={clearAll}>ล้างคะแนนทุกคน…</button></div>
+      <div className="danger"><h4>🗑️ ลบข้อมูลทั้งหมดและเริ่มใหม่</h4><p>ลบนักเรียน คะแนน ภาคเรียน และปีการศึกษาทั้งหมด เก็บห้อง ม.4–ม.6 คำศัพท์ และบัญชีครูไว้ ใช้ตอนทดลองเสร็จและจะเริ่มใช้จริง กู้คืนไม่ได้ กดสำรองก่อน</p><button className="outline" disabled={busy} onClick={wipeAll}>ลบข้อมูลทั้งหมด…</button></div>
     </div>}
   </div>;
 }
