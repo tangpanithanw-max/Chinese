@@ -31,6 +31,8 @@ export default function TeacherAdmin({ notify }: { notify: (m: string) => void }
   const [terms, setTerms] = useState<Term[]>([]);
   const [totals, setTotals] = useState({ all: 0, active: 0 });
   const [defaultPin, setDefaultPin] = useState('123456');
+  const [pinMode, setPinMode] = useState<'same' | 'random'>('random');
+  const pinValue = pinMode === 'same' ? defaultPin.trim() : '';
   const [fYear, setFYear] = useState(''); const [fTerm, setFTerm] = useState(TERM_NAMES[0]); const [fMode, setFMode] = useState<Mode>('empty');
 
   const current = terms.find(t => t.is_active);
@@ -133,28 +135,28 @@ export default function TeacherAdmin({ notify }: { notify: (m: string) => void }
   const openTerm = () => {
     const y = fYear.trim();
     if (!y) { notify('กรุณากรอกปีการศึกษา'); return; }
-    if (!pinOk(defaultPin.trim())) { notify('PIN เริ่มต้นต้องเป็นตัวเลข 4-8 หลัก'); return; }
+    if (pinMode === 'same' && !/^\d{4,8}$/.test(pinValue)) { notify('กรอก PIN เริ่มต้นเป็นตัวเลข 4-8 หลัก หรือเลือก "สุ่ม PIN"'); return; }
     const msg = `เปิด "${y} · ${fTerm}" ?\n• ${modeText[fMode]}\n• คะแนนของภาคเรียนใหม่เริ่มนับใหม่ (ภาคเรียนเก่าเก็บไว้ครบ)\n• ทุกคนต้องเข้าสู่ระบบใหม่${fMode !== 'empty' ? '\n\nแนะนำ: กด "สำรองข้อมูล" ก่อน' : ''}`;
     if (!window.confirm(msg)) return;
     run(async () => {
-      const { data, error } = await supabase!.rpc('admin_open_term', { p_year_name: y, p_term_name: fTerm, p_mode: fMode, p_pin: defaultPin.trim() || null });
+      const { data, error } = await supabase!.rpc('admin_open_term', { p_year_name: y, p_term_name: fTerm, p_mode: fMode, p_pin: pinValue || null });
       if (error) throw error;
       const rows = (data || []) as PinRow[];
-      if (rows.length && !defaultPin.trim()) await downloadPins(rows, `pin-ม4-ใหม่-${y}.xlsx`);
-      notify(`เปิด ${y} · ${fTerm} แล้ว${rows.length ? ` และสร้างช่อง ม.4 ใหม่ ${rows.length} คน${defaultPin.trim() ? ` (PIN เริ่มต้น ${defaultPin.trim()})` : ' (ดาวน์โหลดรายการ PIN แล้ว)'}` : ''}`);
+      if (rows.length && !pinValue) await downloadPins(rows, `pin-ม4-ใหม่-${y}.xlsx`);
+      notify(`เปิด ${y} · ${fTerm} แล้ว${rows.length ? ` และสร้างช่อง ม.4 ใหม่ ${rows.length} คน${pinValue ? ` (PIN เริ่มต้น ${pinValue})` : ' (ดาวน์โหลดรายการ PIN แล้ว)'}` : ''}`);
       await reloadAll();
     });
   };
   const generateAll = () => {
     if (!current) { notify('ยังไม่มีภาคเรียนที่เปิดใช้งาน กรุณาเปิดภาคเรียนก่อน'); return; }
-    if (!pinOk(defaultPin.trim())) { notify('PIN เริ่มต้นต้องเป็นตัวเลข 4-8 หลัก'); return; }
-    if (!window.confirm(`สร้างช่องนักเรียนที่ยังขาดในทุกห้อง (ห้องละ 40 คน) ของ ${current.year_name} · ${current.name} ?\n${defaultPin.trim() ? `ทุกคนใช้ PIN เริ่มต้น ${defaultPin.trim()} (ต้องเปลี่ยนเองตอนเข้าครั้งแรก)` : 'ระบบสุ่ม PIN ให้คนละ 6 หลัก และดาวน์โหลดเป็น Excel'}`)) return;
+    if (pinMode === 'same' && !/^\d{4,8}$/.test(pinValue)) { notify('กรอก PIN เริ่มต้นเป็นตัวเลข 4-8 หลัก หรือเลือก "สุ่ม PIN"'); return; }
+    if (!window.confirm(`สร้างช่องนักเรียนที่ยังขาดในทุกห้อง (ห้องละ 40 คน) ของ ${current.year_name} · ${current.name} ?\n${pinValue ? `ทุกคนใช้ PIN เริ่มต้น ${pinValue} (ต้องเปลี่ยนเองตอนเข้าครั้งแรก)` : 'ระบบสุ่ม PIN ให้คนละ 6 หลัก และดาวน์โหลดเป็น Excel'}`)) return;
     run(async () => {
-      const { data, error } = await supabase!.rpc('admin_generate_all', { p_count: 40, p_pin: defaultPin.trim() || null });
+      const { data, error } = await supabase!.rpc('admin_generate_all', { p_count: 40, p_pin: pinValue || null });
       if (error) throw error;
       const rows = (data || []) as PinRow[];
       if (!rows.length) notify('ทุกห้องมีช่องครบแล้ว ไม่มีช่องใหม่ให้สร้าง');
-      else if (defaultPin.trim()) notify(`สร้างช่องใหม่ ${rows.length} ช่อง PIN เริ่มต้นของทุกคนคือ ${defaultPin.trim()}`);
+      else if (pinValue) notify(`สร้างช่องใหม่ ${rows.length} ช่อง PIN เริ่มต้นของทุกคนคือ ${pinValue}`);
       else { await downloadPins(rows, `pin-start-${current.year_name}.xlsx`); notify(`สร้างช่องใหม่ ${rows.length} ช่อง และดาวน์โหลดรายการ PIN แล้ว`); }
       await reloadAll();
     });
@@ -164,6 +166,38 @@ export default function TeacherAdmin({ notify }: { notify: (m: string) => void }
     if (!/^\d{4,8}$/.test(p)) { notify('กรอก PIN เริ่มต้น (ตัวเลข 4-8 หลัก) ก่อน'); return; }
     if (!window.confirm(`ตั้ง PIN ของ "ทุกคนที่ยังไม่เคยตั้ง PIN เอง" ในภาคเรียนปัจจุบันเป็น ${p} ?\nคนที่เปลี่ยน PIN เองแล้วจะไม่ถูกแตะ`)) return;
     run(async () => { const { data, error } = await supabase!.rpc('admin_set_default_pin', { p_pin: p }); if (error) throw error; notify(`ตั้ง PIN ${p} ให้ ${data} คนแล้ว`); await loadRoster(cls); });
+  };
+
+  const randomizePins = () => {
+    if (!window.confirm('สุ่ม PIN ใหม่ (คนละ 6 หลัก) ให้ทุกคนที่ยังไม่เคยตั้ง PIN เอง ในภาคเรียนปัจจุบัน แล้วดาวน์โหลดรายการเป็น Excel ?\nคนที่เปลี่ยน PIN เองแล้วจะไม่ถูกแตะ')) return;
+    run(async () => {
+      const { data, error } = await supabase!.rpc('admin_randomize_pins');
+      if (error) throw error;
+      const rows = (data || []) as PinRow[];
+      if (!rows.length) { notify('ไม่มีคนที่ต้องสุ่ม PIN'); return; }
+      await downloadPins(rows, `pin-สุ่มใหม่-${fileStamp()}.xlsx`);
+      notify(`สุ่ม PIN ใหม่ให้ ${rows.length} คน และดาวน์โหลดรายการแล้ว`); await loadRoster(cls);
+    });
+  };
+  const addStudents = () => {
+    if (!cls) return;
+    const c = window.prompt(`เพิ่มนักเรียนต่อท้ายห้อง ${cls} (ต่อจากเลขที่ ${slots.length ? slots[slots.length - 1].student_no : 0})\nจำนวนที่จะเพิ่ม (1-20):`, '1'); if (c === null) return;
+    const count = Number(c);
+    if (!Number.isInteger(count) || count < 1 || count > 20) { notify('จำนวนต้องเป็น 1-20'); return; }
+    const p = window.prompt('PIN เริ่มต้น (ตัวเลข 4-8 หลัก) หรือเว้นว่างให้ระบบสุ่ม 6 หลัก:', pinMode === 'same' ? defaultPin : ''); if (p === null) return;
+    if (!pinOk(p.trim())) { notify('PIN ต้องเป็นตัวเลข 4-8 หลัก'); return; }
+    run(async () => {
+      const { data, error } = await supabase!.rpc('admin_add_students', { p_class_name: cls, p_count: count, p_pin: p.trim() || null });
+      if (error) throw error;
+      const rows = (data || []) as PinRow[];
+      const nos = rows.map(r => r.r_no);
+      if (!p.trim()) {
+        if (rows.length === 1) window.prompt(`เพิ่ม ${cls} เลขที่ ${nos[0]} แล้ว — PIN เริ่มต้น (คัดลอกแจ้งนักเรียน)`, rows[0].r_pin);
+        else await downloadPins(rows, `pin-เพิ่ม-${cls.replace('/', '-')}-${fileStamp()}.xlsx`);
+      }
+      notify(`เพิ่ม ${cls} เลขที่ ${nos[0]}${nos.length > 1 ? `–${nos[nos.length - 1]}` : ''} แล้ว${p.trim() ? ` (PIN เริ่มต้น ${p.trim()})` : ''}`);
+      await loadRoster(cls); await loadTerms();
+    });
   };
 
   /* ---------- สำรอง / ล้างข้อมูล ---------- */
@@ -209,6 +243,7 @@ export default function TeacherAdmin({ notify }: { notify: (m: string) => void }
         <select value={cls} onChange={e => setCls(e.target.value)}>{classes.map(c => <option key={c}>{c}</option>)}</select>
         <button className="outline" disabled={busy} onClick={() => lockRangePrompt(false)}>🔒 ล็อกช่วงเลขที่</button>
         <button className="outline" disabled={busy} onClick={() => lockRangePrompt(true)}>🔓 ปลดล็อกช่วง</button>
+        <button className="outline" disabled={busy || !cls} onClick={addStudents}>➕ เพิ่มนักเรียน</button>
       </div>
       <p className="hint-line">{cls}: {slots.length} ช่อง · ใช้งานแล้ว {used} · ล็อก {slots.filter(s => !s.is_active).length} — ห้องที่มีนักเรียนน้อยกว่า 40 คน ให้ล็อกเลขที่ที่เหลือ (เช่น มี 35 คน → ล็อกเลขที่ 36–40)</p>
       {slots.length === 0 && <p className="empty">ยังไม่มีช่องนักเรียนในห้องนี้ ไปที่แท็บ "ภาคเรียน" แล้วกด "สร้างช่องนักเรียน"</p>}
@@ -252,13 +287,19 @@ export default function TeacherAdmin({ notify }: { notify: (m: string) => void }
 
         <div>
           <h4>ช่องนักเรียนและ PIN เริ่มต้น</h4>
-          <p>สร้างเลขที่ 1–40 ให้ครบทุกห้อง (ม.4–ม.6 ปีละ 4 ห้อง) ทุกคนใช้ PIN เริ่มต้นเดียวกัน แล้วต้องเปลี่ยน PIN และตั้งชื่อเองตอนเข้าครั้งแรก เว้นช่องว่างไว้ ระบบจะสุ่มคนละ 6 หลักและดาวน์โหลดเป็น Excel</p>
-          <div className="form-row"><label>PIN เริ่มต้น <input value={defaultPin} inputMode="numeric" maxLength={8} onChange={e => setDefaultPin(e.target.value)} placeholder="ว่าง = สุ่ม" /></label></div>
+          <p>สร้างเลขที่ 1–40 ให้ครบทุกห้อง (ม.4–ม.6 ปีละ 4 ห้อง) ทุกคนต้องเปลี่ยน PIN และตั้งชื่อเองตอนเข้าครั้งแรก ห้องที่มีเกิน 40 คน ไปที่แท็บ "นักเรียน / ล็อก" แล้วกด "➕ เพิ่มนักเรียน"</p>
+          <div className="radio-list">
+            <label><input type="radio" name="pinmode" checked={pinMode === 'random'} onChange={() => setPinMode('random')} /> 🎲 สุ่ม PIN คนละ 6 หลัก (ดาวน์โหลดรายการเป็น Excel แจกรายคน)</label>
+            <label><input type="radio" name="pinmode" checked={pinMode === 'same'} onChange={() => setPinMode('same')} /> PIN เดียวกันทุกคน</label>
+          </div>
+          {pinMode === 'same' && <div className="form-row"><label>PIN เริ่มต้น <input value={defaultPin} inputMode="numeric" maxLength={8} onChange={e => setDefaultPin(e.target.value)} placeholder="เช่น 123456" /></label></div>}
           <div className="btn-row">
             <button className="primary-sm" disabled={busy} onClick={generateAll}>สร้างช่องนักเรียนที่ยังขาด</button>
-            <button className="outline" disabled={busy} onClick={applyDefaultPin}>ตั้ง PIN นี้ให้คนที่ยังไม่เคยตั้ง PIN เอง</button>
+            {pinMode === 'same'
+              ? <button className="outline" disabled={busy} onClick={applyDefaultPin}>ตั้ง PIN นี้ให้คนที่ยังไม่เคยตั้ง PIN เอง</button>
+              : <button className="outline" disabled={busy} onClick={randomizePins}>🎲 สุ่ม PIN ใหม่ให้คนที่ยังไม่เคยตั้ง PIN เอง</button>}
           </div>
-          <p className="hint-line">⚠️ PIN เดียวกันทุกคน = เพื่อนเข้าช่องของคนอื่นแล้วเปลี่ยน PIN ก่อนเจ้าตัวได้ ถ้าเกิดขึ้น ใช้ "รีเซ็ต PIN" ที่แท็บนักเรียน และตรวจคอลัมน์ "ยังไม่เคยตั้ง PIN" หลังคาบแรก</p>
+          {pinMode === 'same' && <p className="hint-line">⚠️ PIN เดียวกันทุกคน = เพื่อนเข้าช่องของคนอื่นแล้วเปลี่ยน PIN ก่อนเจ้าตัวได้ ถ้าเกิดขึ้น ใช้ "รีเซ็ต PIN" ที่แท็บนักเรียน และตรวจคอลัมน์ "ยังไม่เคยตั้ง PIN" หลังคาบแรก</p>}
         </div>
       </div>
     </>}
