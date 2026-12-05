@@ -9,3 +9,4 @@
 .pinyin-q{font-size:clamp(44px,12vw,68px);font-weight:800;text-align:center;color:#5a4bc4;margin:14px 0 6px;letter-spacing:1px}.pinyin-tools{display:flex;justify-content:center;margin-bottom:6px}.answer .opt-th{font-size:17px;font-weight:600;line-height:1.35;text-align:left;flex:1}.reveal{display:block;font-size:20px;margin:6px 0}
 .term-del{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #f3dfe1;flex-wrap:wrap}
 .term-view select{border:1px solid #d9d3f5;border-radius:10px;padding:5px 8px;font:inherit;background:#fff;margin-left:4px}
+.hanzi-q{font-size:clamp(56px,16vw,88px);font-weight:700;text-align:center;line-height:1.1;margin-top:10px}.hanzi-q+.pinyin-q{font-size:clamp(26px,7vw,36px);margin:4px 0 6px}
