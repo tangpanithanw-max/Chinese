@@ -214,6 +214,13 @@ export default function TeacherAdmin({ notify }: { notify: (m: string) => void }
     XLSX.writeFile(wb, `chinese-quest-backup-${fileStamp()}.xlsx`);
     notify(`ดาวน์โหลดไฟล์สำรองแล้ว (${rows.length} แถว)`);
   });
+  const deleteTerm = (t: Term) => {
+    const label = `${t.year_name} · ${t.name}`;
+    const x = window.prompt(`⚠️ ลบภาคเรียน "${label}" (${t.slots} ช่อง)\nจะลบ: นักเรียน คะแนน และคำตอบของภาคเรียนนี้เท่านั้น\nภาคเรียนอื่นไม่ถูกแตะ กู้คืนไม่ได้ — ควรกดสำรองคะแนนก่อน${t.is_active ? '\n\nนี่คือภาคเรียนปัจจุบัน หลังลบระบบจะเปลี่ยนไปใช้ภาคเรียนล่าสุดที่เหลือ' : ''}\n\nพิมพ์คำว่า ลบภาคเรียน เพื่อยืนยัน`);
+    if (x === null) return;
+    if (x.trim() !== 'ลบภาคเรียน') { notify('พิมพ์ไม่ตรง ยกเลิกแล้ว'); return; }
+    run(async () => { const { error } = await supabase!.rpc('admin_delete_term', { p_term_id: t.id, p_confirm: 'ลบภาคเรียน' }); if (error) throw error; notify(`ลบภาคเรียน ${label} แล้ว`); await reloadAll(); });
+  };
   const clearAll = () => {
     const t = window.prompt(`ล้างคะแนนของนักเรียน "ทุกคน" ในภาคเรียนปัจจุบัน (${current ? `${current.year_name} · ${current.name}` : '-'})\nรายชื่อ ชื่อ และ PIN ยังอยู่ แต่คะแนนและคำตอบทุกชุดจะหาย กู้คืนไม่ได้\n\nพิมพ์คำว่า ล้างคะแนน เพื่อยืนยัน`);
     if (t === null) return;
@@ -306,6 +313,10 @@ export default function TeacherAdmin({ notify }: { notify: (m: string) => void }
 
     {tab === 'backup' && <div className="term-actions">
       <div><h4>สำรองคะแนนทั้งหมด</h4><p>ดาวน์โหลดคะแนนทุกปีการศึกษา ทุกภาคเรียน ทุกห้อง เป็นไฟล์ Excel ไฟล์เดียว แนะนำทุกสัปดาห์ช่วงใช้งาน และก่อนเปลี่ยนภาคเรียน/ปี เก็บไว้ที่อื่นด้วย เช่น Google Drive</p><button className="primary-sm" disabled={busy} onClick={exportBackup}>⬇ สำรองคะแนนทั้งหมด (Excel)</button></div>
+      <div className="danger"><h4>🗑️ ลบเฉพาะภาคเรียนใดภาคเรียนหนึ่ง</h4><p>ใช้เมื่อเปิดภาคเรียนผิด ลบเฉพาะภาคเรียนที่เลือก (นักเรียน คะแนน คำตอบ) ภาคเรียนอื่นไม่กระทบ กู้คืนไม่ได้ กดสำรองคะแนนก่อน</p>
+        {terms.length === 0 && <p className="hint-line">ยังไม่มีภาคเรียน</p>}
+        {terms.map(t => <div key={t.id} className="term-del"><span>{t.year_name} · {t.name} ({t.slots} ช่อง){t.is_active ? ' ★ ปัจจุบัน' : ''}</span><button className="outline sm" disabled={busy} onClick={() => deleteTerm(t)}>ลบ…</button></div>)}
+      </div>
       <div className="danger"><h4>🧹 ล้างคะแนนทุกคน (ภาคเรียนปัจจุบัน)</h4><p>ใช้หลังทดลองระบบ เก็บรายชื่อ ชื่อ และ PIN ไว้ ล้างเฉพาะคะแนนและคำตอบ ล้างรายคนได้ที่แท็บ "นักเรียน / ล็อก"</p><button className="outline" disabled={busy} onClick={clearAll}>ล้างคะแนนทุกคน…</button></div>
       <div className="danger"><h4>🗑️ ลบข้อมูลทั้งหมดและเริ่มใหม่</h4><p>ลบนักเรียน คะแนน ภาคเรียน และปีการศึกษาทั้งหมด เก็บห้อง ม.4–ม.6 คำศัพท์ และบัญชีครูไว้ ใช้ตอนทดลองเสร็จและจะเริ่มใช้จริง กู้คืนไม่ได้ กดสำรองก่อน</p><button className="outline" disabled={busy} onClick={wipeAll}>ลบข้อมูลทั้งหมด…</button></div>
     </div>}
